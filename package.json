@@ -1,0 +1,558 @@
+{
+  "name": "magic-pdf-translate",
+  "displayName": "Magic PDF Translate",
+  "description": "%extension.description%",
+  "version": "1.2.9",
+  "publisher": "clhiker",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Magic PDF Translate Contributors"
+  },
+  "pricing": "Free",
+  "engines": {
+    "vscode": "^1.91.0"
+  },
+  "categories": [
+    "Visualization",
+    "Machine Learning"
+  ],
+  "keywords": [
+    "pdf",
+    "pdf editor",
+    "pdf viewer",
+    "pdf preview",
+    "pdf annotation",
+    "document",
+    "editor",
+    "annotate",
+    "dark mode",
+    "translate",
+    "viewer",
+    "visualization"
+  ],
+  "icon": "media/vscode-magic-pdf.png",
+  "galleryBanner": {
+    "color": "#16213E",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/clhiker/magic-pdf-translate"
+  },
+  "bugs": {
+    "url": "https://github.com/clhiker/magic-pdf-translate/issues"
+  },
+  "homepage": "https://github.com/clhiker/magic-pdf-translate#readme",
+  "qna": "marketplace",
+  "packageManager": "npm@11.15.0",
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:markdown",
+    "onWebviewPanel:markdown.preview",
+    "onCustomEditor:vscode.markdown.preview.editor"
+  ],
+  "l10n": "./l10n",
+  "contributes": {
+    "markdown.previewScripts": [
+      "./dist/markdownPreview.js"
+    ],
+    "capabilities": {
+      "untrustedWorkspaces": {
+        "supported": true
+      },
+      "virtualWorkspaces": {
+        "supported": false,
+        "description": "%capabilities.virtualWorkspaces.description%"
+      }
+    },
+    "customEditors": [
+      {
+        "viewType": "magicPdf.preview",
+        "displayName": "Magic PDF",
+        "selector": [
+          {
+            "filenamePattern": "*.pdf"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "magicPdf.goToOutlineEntry",
+        "title": "%command.goToOutlineEntry.title%",
+        "category": "Magic PDF"
+      },
+      {
+        "command": "magicPdf.goToPage",
+        "title": "%command.goToPage.title%",
+        "category": "Magic PDF"
+      },
+      {
+        "command": "magicPdfTranslate.setApiKey",
+        "title": "设置百炼 API Key",
+        "category": "Magic PDF Translate"
+      },
+      {
+        "command": "magicPdfTranslate.translateEditorSelection",
+        "title": "翻译编辑器选区",
+        "category": "Magic PDF Translate"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "magicPdf.goToOutlineEntry",
+          "when": "false"
+        },
+        {
+          "command": "magicPdf.goToPage",
+          "when": "magicPdf.hasActivePdf"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "magicPdfTranslate.setApiKey",
+          "when": "view == magicPdfTranslate.translateView",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "magicPdfTranslate.translateEditorSelection",
+        "key": "ctrl+alt+t",
+        "mac": "cmd+alt+t",
+        "when": "editorTextFocus"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "magicPdf.outline",
+          "name": "%view.outline.name%",
+          "when": "magicPdf.hasActivePdf",
+          "icon": "$(file-pdf)"
+        }
+      ],
+      "magicPdfTranslate": [
+        {
+          "id": "magicPdfTranslate.translateView",
+          "name": "划词翻译",
+          "type": "webview"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "auxiliarybar": [
+        {
+          "id": "magicPdfTranslate",
+          "title": "划词翻译",
+          "icon": "media/vscode-magic-pdf.png"
+        }
+      ]
+    },
+    "configuration": [
+      {
+        "type": "object",
+        "title": "Magic PDF",
+        "properties": {
+          "magicPdf.theme": {
+            "markdownDescription": "%config.theme.description%",
+            "type": "string",
+            "default": "auto",
+            "enum": [
+              "auto",
+              "light",
+              "dark"
+            ],
+            "enumDescriptions": [
+              "%config.theme.auto%",
+              "%config.theme.light%",
+              "%config.theme.dark%"
+            ],
+            "scope": "resource",
+            "order": 1
+          },
+          "magicPdf.toolbarDensity": {
+            "markdownDescription": "%config.toolbarDensity.description%",
+            "type": "string",
+            "default": "normal",
+            "enum": [
+              "normal",
+              "compact",
+              "touch"
+            ],
+            "enumDescriptions": [
+              "%config.toolbarDensity.normal%",
+              "%config.toolbarDensity.compact%",
+              "%config.toolbarDensity.touch%"
+            ],
+            "order": 2
+          },
+          "magicPdf.default.cursor": {
+            "markdownDescription": "%config.default.cursor.description%",
+            "type": "string",
+            "default": "select",
+            "enum": [
+              "select",
+              "hand"
+            ],
+            "enumDescriptions": [
+              "%config.default.cursor.select%",
+              "%config.default.cursor.hand%"
+            ],
+            "scope": "resource",
+            "order": 10
+          },
+          "magicPdf.default.scale": {
+            "markdownDescription": "%config.default.scale.description%",
+            "type": "string",
+            "default": "auto",
+            "pattern": "^(\\d+(?:\\.\\d+)?|auto|page-actual|page-fit|page-width)$",
+            "scope": "resource",
+            "order": 11
+          },
+          "magicPdf.default.sidebar": {
+            "markdownDescription": "%config.default.sidebar.description%",
+            "type": "string",
+            "default": "none",
+            "enum": [
+              "none",
+              "pages",
+              "outline",
+              "attachments",
+              "layers"
+            ],
+            "enumDescriptions": [
+              "%config.default.sidebar.none%",
+              "%config.default.sidebar.pages%",
+              "%config.default.sidebar.outline%",
+              "%config.default.sidebar.attachments%",
+              "%config.default.sidebar.layers%"
+            ],
+            "scope": "resource",
+            "order": 12
+          },
+          "magicPdf.default.scrollMode": {
+            "markdownDescription": "%config.default.scrollMode.description%",
+            "type": "string",
+            "default": "vertical",
+            "enum": [
+              "vertical",
+              "horizontal",
+              "wrapped",
+              "page"
+            ],
+            "enumDescriptions": [
+              "%config.default.scrollMode.vertical%",
+              "%config.default.scrollMode.horizontal%",
+              "%config.default.scrollMode.wrapped%",
+              "%config.default.scrollMode.page%"
+            ],
+            "scope": "resource",
+            "order": 13
+          },
+          "magicPdf.default.spreadMode": {
+            "markdownDescription": "%config.default.spreadMode.description%",
+            "type": "string",
+            "default": "none",
+            "enum": [
+              "none",
+              "odd",
+              "even"
+            ],
+            "enumDescriptions": [
+              "%config.default.spreadMode.none%",
+              "%config.default.spreadMode.odd%",
+              "%config.default.spreadMode.even%"
+            ],
+            "scope": "resource",
+            "order": 14
+          },
+          "magicPdf.default.textLayer": {
+            "markdownDescription": "%config.default.textLayer.description%",
+            "type": "string",
+            "default": "enable",
+            "enum": [
+              "enable",
+              "disable",
+              "enablePermissions"
+            ],
+            "enumDescriptions": [
+              "%config.default.textLayer.enable%",
+              "%config.default.textLayer.disable%",
+              "%config.default.textLayer.enablePermissions%"
+            ],
+            "scope": "resource",
+            "order": 15
+          },
+          "magicPdf.default.annotations": {
+            "markdownDescription": "%config.default.annotations.description%",
+            "type": "string",
+            "default": "enableForms",
+            "enum": [
+              "disable",
+              "enable",
+              "enableForms",
+              "enableStorage"
+            ],
+            "enumDescriptions": [
+              "%config.default.annotations.disable%",
+              "%config.default.annotations.enable%",
+              "%config.default.annotations.enableForms%",
+              "%config.default.annotations.enableStorage%"
+            ],
+            "scope": "resource",
+            "order": 16
+          },
+          "magicPdf.default.annotationEditor": {
+            "markdownDescription": "%config.default.annotationEditor.description%",
+            "type": "string",
+            "default": "none",
+            "enum": [
+              "disable",
+              "none",
+              "freeText",
+              "highlight",
+              "ink",
+              "stamp",
+              "signature",
+              "comment"
+            ],
+            "enumDescriptions": [
+              "%config.default.annotationEditor.disable%",
+              "%config.default.annotationEditor.none%",
+              "%config.default.annotationEditor.freeText%",
+              "%config.default.annotationEditor.highlight%",
+              "%config.default.annotationEditor.ink%",
+              "%config.default.annotationEditor.stamp%",
+              "%config.default.annotationEditor.signature%",
+              "%config.default.annotationEditor.comment%"
+            ],
+            "scope": "resource",
+            "order": 17
+          },
+          "magicPdf.default.externalLinkTarget": {
+            "markdownDescription": "%config.default.externalLinkTarget.description%",
+            "type": "string",
+            "default": "blank",
+            "enum": [
+              "none",
+              "self",
+              "blank",
+              "parent",
+              "top"
+            ],
+            "enumDescriptions": [
+              "%config.default.externalLinkTarget.none%",
+              "%config.default.externalLinkTarget.self%",
+              "%config.default.externalLinkTarget.blank%",
+              "%config.default.externalLinkTarget.parent%",
+              "%config.default.externalLinkTarget.top%"
+            ],
+            "scope": "resource",
+            "order": 18
+          },
+          "magicPdf.enableScripting": {
+            "markdownDescription": "%config.enableScripting.description%",
+            "type": "boolean",
+            "default": false,
+            "scope": "machine-overridable",
+            "order": 30
+          },
+          "magicPdf.enablePermissions": {
+            "markdownDescription": "%config.enablePermissions.description%",
+            "type": "boolean",
+            "default": true,
+            "scope": "machine-overridable",
+            "order": 31
+          },
+          "magicPdf.enableHWA": {
+            "markdownDescription": "%config.enableHWA.description%",
+            "type": "boolean",
+            "default": true,
+            "scope": "machine",
+            "order": 40
+          },
+          "magicPdf.maxCanvasPixels": {
+            "markdownDescription": "%config.maxCanvasPixels.description%",
+            "type": "number",
+            "default": 33554432,
+            "minimum": -1,
+            "scope": "machine",
+            "order": 41
+          }
+        }
+      },
+      {
+        "title": "Magic PDF Translate",
+        "properties": {
+          "magicPdfTranslate.enabled": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "启用划词翻译（关闭后划词与手动翻译都不再发起请求）。"
+          },
+          "magicPdfTranslate.baseUrl": {
+            "type": "string",
+            "default": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+            "markdownDescription": "OpenAI 兼容的 Chat Completions 端点。默认阿里云百炼（DashScope）。"
+          },
+          "magicPdfTranslate.model": {
+            "type": "string",
+            "default": "qwen-mt-uni",
+            "enum": [
+              "qwen-mt-uni",
+              "qwen-mt-plus",
+              "qwen3.8-flash",
+              "deepseek-v4.1-flash"
+            ],
+            "enumDescriptions": [
+              "全模态翻译专用（默认；非流式，译文整体返回）",
+              "翻译专用（流式输出，观感更流畅）",
+              "通用极速模型（自动关闭思考；质量与速度兼顾）",
+              "通用极速模型（自动关闭思考；DeepSeek 系）"
+            ],
+            "markdownDescription": "划词翻译使用的模型（下拉可选）。`qwen-mt-*` 为翻译专用模型（直接按目标语言翻译，不套用提示词模板）；`qwen3.8-flash` / `deepseek-v4.1-flash` 为通用模型（自动关闭思考，套用提示词模板）。"
+          },
+          "magicPdfTranslate.sourceLang": {
+            "type": "string",
+            "default": "auto",
+            "markdownDescription": "源语言提示，`auto` 表示自动识别（仅用于提示词）。"
+          },
+          "magicPdfTranslate.targetLang": {
+            "type": "string",
+            "default": "zh",
+            "enum": [
+              "zh",
+              "en",
+              "ja",
+              "ko",
+              "de",
+              "fr",
+              "es",
+              "ru"
+            ],
+            "enumDescriptions": [
+              "中文",
+              "英文",
+              "日文",
+              "韩文",
+              "德文",
+              "法文",
+              "西班牙文",
+              "俄文"
+            ],
+            "markdownDescription": "翻译目标语言。"
+          },
+          "magicPdfTranslate.promptTemplate": {
+            "type": "string",
+            "default": "你是一名专业的学术翻译。请将下面的文本翻译成{targetLang}。要求：术语准确、表达符合学术写作习惯；方法名、模型名和专有名词保留英文原文；数字、公式与引用标记保持原样。只输出译文本身，不要添加解释或前后缀：\n\n{text}",
+            "editPresentation": "multilineText",
+            "markdownDescription": "翻译提示词模板，支持 `{text}`、`{targetLang}`、`{sourceLang}` 占位符（`qwen-mt-*` 翻译专用模型不使用模板）。"
+          },
+          "magicPdfTranslate.temperature": {
+            "type": "number",
+            "default": 0.2,
+            "minimum": 0,
+            "maximum": 2,
+            "markdownDescription": "采样温度。"
+          },
+          "magicPdfTranslate.timeoutMs": {
+            "type": "number",
+            "default": 60000,
+            "minimum": 5000,
+            "markdownDescription": "单次请求超时（毫秒）。"
+          },
+          "magicPdfTranslate.extraParams": {
+            "type": "object",
+            "default": {},
+            "markdownDescription": "附加请求参数（JSON），例如思考型模型可传 `{ \"enable_thinking\": false }`。"
+          },
+          "magicPdfTranslate.autoTranslateDelay": {
+            "type": "number",
+            "default": 600,
+            "minimum": 0,
+            "markdownDescription": "划词后自动翻译的延迟（毫秒）。0 表示关闭自动翻译，改用工具栏按钮或快捷键 Ctrl/Cmd+Alt+T 触发。"
+          },
+          "magicPdfTranslate.editorLanguages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "markdown",
+              "latex",
+              "tex"
+            ],
+            "markdownDescription": "在哪些纯文本语言的文件里启用编辑器内划词翻译（VSCode language id，如 `markdown`、`latex`、`plaintext`）。设为 `[]` 可关闭。注意：编辑器里选中超过 1200 字符不会自动触发，避免误翻整篇。"
+          },
+          "magicPdfTranslate.concatKey": {
+            "type": "string",
+            "default": "cmd",
+            "enum": [
+              "ctrl",
+              "cmd",
+              "alt",
+              "none"
+            ],
+            "enumDescriptions": [
+              "Ctrl",
+              "Cmd（macOS）",
+              "Alt",
+              "关闭拼接"
+            ],
+            "markdownDescription": "按住该键划词时，把新选区拼接为一段一起翻译（Zotero 式拼接）。"
+          },
+          "magicPdfTranslate.autoReveal": {
+            "type": "string",
+            "default": "first",
+            "enum": [
+              "first",
+              "always",
+              "never"
+            ],
+            "enumDescriptions": [
+              "首次翻译时打开右侧栏",
+              "每次翻译都打开右侧栏",
+              "从不自动打开"
+            ],
+            "markdownDescription": "何时自动打开右侧的“划词翻译”面板。"
+          }
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "check-types": "tsc -p tsconfig.host.json && tsc -p tsconfig.webview.json",
+    "compile": "npm run check-types && node esbuild.js",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --preserveWatchOutput",
+    "package": "npm run check-types && node esbuild.js --production",
+    "lint": "eslint src",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "vsce:package": "vsce package",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.1.0",
+    "@commitlint/config-conventional": "^21.0.2",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^25.9.1",
+    "@types/vscode": "1.91.0",
+    "@types/vscode-webview": "^1.57.5",
+    "@vscode/vsce": "^3.9.2",
+    "esbuild": "^0.28.1",
+    "eslint": "^10.6.0",
+    "eslint-config-prettier": "^10.1.8",
+    "husky": "^9.1.7",
+    "prettier": "^3.9.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.62.0",
+    "vitest": "^4.1.9"
+  },
+  "extensionKind": [
+    "ui"
+  ]
+}

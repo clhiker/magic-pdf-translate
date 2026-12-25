@@ -1,0 +1,12 @@
+node_modules/
+dist/
+out/
+.vscode-test/
+*.vsix
+*.tsbuildinfo
+.DS_Store
+personal/
+.env
+.env.*
+!.env.example
+markdown-preview-config.js

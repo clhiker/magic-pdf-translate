@@ -1,0 +1,79 @@
+/* Layout fixes on top of pdfjs viewer.css to fit the webview frame. */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+#outerContainer {
+  width: 100% !important;
+}
+
+#mainContainer {
+  min-width: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+}
+
+/* Collapse sidebar reserved space when it is closed. */
+#outerContainer:not(.sidebarOpen) #sidebarContainer {
+  width: 0 !important;
+  min-width: 0 !important;
+  visibility: hidden;
+}
+
+/* Hide the sidebar view switcher when no sidebar is open. */
+#outerContainer:not(.viewsManagerOpen) #viewsManager {
+  display: none !important;
+}
+
+#toolbarContainer #toolbarViewer {
+  justify-content: flex-start !important;
+  gap: 4px;
+}
+
+#toolbarViewerRight {
+  margin-inline-start: auto !important;
+}
+
+#historyBack::before {
+  -webkit-mask-image: url(../lib/web/images/findbarButton-previous.svg);
+  mask-image: url(../lib/web/images/findbarButton-previous.svg);
+}
+#historyForward::before {
+  -webkit-mask-image: url(../lib/web/images/findbarButton-next.svg);
+  mask-image: url(../lib/web/images/findbarButton-next.svg);
+}
+
+#themeToggle::before,
+#secondaryThemeToggle::before {
+  -webkit-mask-image: url(../lib/web/images/dark-mode-night-moon-svgrepo-com.svg);
+  mask-image: url(../lib/web/images/dark-mode-night-moon-svgrepo-com.svg);
+}
+body.pdf-theme-dark #themeToggle::before,
+body.pdf-theme-dark #secondaryThemeToggle::before {
+  -webkit-mask-image: url(../lib/web/images/bright-sun-light-svgrepo-com.svg);
+  mask-image: url(../lib/web/images/bright-sun-light-svgrepo-com.svg);
+}
+
+#pageColorsToggle::before,
+#secondaryPageColorsToggle::before {
+  -webkit-mask-image: url(../lib/web/images/document-moon.svg);
+  mask-image: url(../lib/web/images/document-moon.svg);
+}
+body.pdf-pages-inverted #pageColorsToggle::before,
+body.pdf-pages-inverted #secondaryPageColorsToggle::before {
+  -webkit-mask-image: url(../lib/web/images/document-sun.svg);
+  mask-image: url(../lib/web/images/document-sun.svg);
+}
+
+#translateToggle::before,
+#secondaryTranslateToggle::before {
+  -webkit-mask-image: url(../lib/web/images/translate-svgrepo-com.svg);
+  mask-image: url(../lib/web/images/translate-svgrepo-com.svg);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
